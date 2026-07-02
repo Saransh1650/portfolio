@@ -1,3 +1,9 @@
+export interface MediaItem {
+  type: 'image' | 'video';
+  src: string;
+  poster?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -6,6 +12,7 @@ export interface Project {
   category: 'flutter' | 'react-native' | 'swift' | 'blockchain' | 'react' | 'python';
   technologies: string[];
   image: string;
+  media?: MediaItem[];
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
@@ -20,6 +27,16 @@ export const projects: Project[] = [
     category: 'swift',
     technologies: ['Swift', 'SwiftUI', 'Supabase', 'Google Gemini AI', 'Core Data'],
     image: '/projects/finora.jpg',
+    media: [
+      { type: 'video', src: '/media/finora/1.mp4', poster: '/media/finora/1.poster.jpg' },
+      { type: 'video', src: '/media/finora/2.mp4', poster: '/media/finora/2.poster.jpg' },
+      { type: 'video', src: '/media/finora/3.mp4', poster: '/media/finora/3.poster.jpg' },
+      { type: 'video', src: '/media/finora/4.mp4', poster: '/media/finora/4.poster.jpg' },
+      { type: 'video', src: '/media/finora/5.mp4', poster: '/media/finora/5.poster.jpg' },
+      { type: 'video', src: '/media/finora/6.mp4', poster: '/media/finora/6.poster.jpg' },
+      { type: 'image', src: '/media/finora/7.jpg' },
+      { type: 'image', src: '/media/finora/8.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/Finora',
     featured: true,
   },
@@ -31,6 +48,16 @@ export const projects: Project[] = [
     category: 'swift',
     technologies: ['Swift', 'SwiftUI', 'HealthKit', 'REST API', 'SwiftData'],
     image: '/projects/health-sync.jpg',
+    media: [
+      { type: 'image', src: '/media/health-sync/1.jpg' },
+      { type: 'image', src: '/media/health-sync/2.jpg' },
+      { type: 'image', src: '/media/health-sync/3.jpg' },
+      { type: 'video', src: '/media/health-sync/4.mp4', poster: '/media/health-sync/4.poster.jpg' },
+      { type: 'video', src: '/media/health-sync/5.mp4', poster: '/media/health-sync/5.poster.jpg' },
+      { type: 'video', src: '/media/health-sync/6.mp4', poster: '/media/health-sync/6.poster.jpg' },
+      { type: 'image', src: '/media/health-sync/7.jpg' },
+      { type: 'image', src: '/media/health-sync/8.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/iOS_-HealthSync',
     featured: true,
   },
@@ -42,7 +69,16 @@ export const projects: Project[] = [
     longDescription: 'This Flutter-based app empowers users to create, buy, and explore unique Non-Fungible Tokens (NFTs) on the blockchain. Whether you\'re an artist looking to mint your first NFT or a collector searching for the next masterpiece, this app has you covered. Features WalletConnect integration for seamless Web3 interactions.',
     category: 'flutter',
     technologies: ['Flutter', 'Dart', 'WalletConnect', 'Web3', 'Blockchain'],
-    image: 'https://private-user-images.githubusercontent.com/91770163/358831768-d56ee9b7-fb61-4a11-9757-4ac75d081015.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTg3MTg5ODcsIm5iZiI6MTc1ODcxODY4NywicGF0aCI6Ii85MTc3MDE2My8zNTg4MzE3NjgtZDU2ZWU5YjctZmI2MS00YTExLTk3NTctNGFjNzVkMDgxMDE1LmdpZj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA5MjQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwOTI0VDEyNTgwN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPThlMDljNGQ0YjNkMDEyZjBjYjRmZjdhYWJmODNmOTI4MTI1ZDY5NTA0OWZkYTc0ZGQyZmVmZjgxZjU2Yjc0ZDEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.n9K2iN73ibxf2imfltJNmpaXWw0tg0767_uzxFXplFk',
+    image: '/media/nft-marketplace/1.jpg',
+    media: [
+      { type: 'image', src: '/media/nft-marketplace/1.jpg' },
+      { type: 'image', src: '/media/nft-marketplace/2.jpg' },
+      { type: 'image', src: '/media/nft-marketplace/3.jpg' },
+      { type: 'image', src: '/media/nft-marketplace/4.jpg' },
+      { type: 'video', src: '/media/nft-marketplace/5.mp4', poster: '/media/nft-marketplace/5.poster.jpg' },
+      { type: 'video', src: '/media/nft-marketplace/6.mp4', poster: '/media/nft-marketplace/6.poster.jpg' },
+      { type: 'video', src: '/media/nft-marketplace/7.mp4', poster: '/media/nft-marketplace/7.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/NFT_MarketPlace',
     featured: true,
   },
@@ -54,6 +90,9 @@ export const projects: Project[] = [
     category: 'flutter',
     technologies: ['Flutter', 'Dart', 'ARCore', '3D Graphics', 'AR'],
     image: '/projects/flutter-arcore.jpg',
+    media: [
+      { type: 'video', src: '/media/arcore-earth/1.mp4', poster: '/media/arcore-earth/1.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/Flutter_ArCore_Earth',
     featured: true,
   },
@@ -65,6 +104,20 @@ export const projects: Project[] = [
     category: 'flutter',
     technologies: ['Flutter', 'Dart', 'TMDB API', 'REST API', 'Movie Database'],
     image: '/projects/movie-database.jpg',
+    media: [
+      { type: 'image', src: '/media/filmxplorer/1.jpg' },
+      { type: 'image', src: '/media/filmxplorer/2.jpg' },
+      { type: 'video', src: '/media/filmxplorer/3.mp4', poster: '/media/filmxplorer/3.poster.jpg' },
+      { type: 'image', src: '/media/filmxplorer/4.jpg' },
+      { type: 'image', src: '/media/filmxplorer/5.jpg' },
+      { type: 'video', src: '/media/filmxplorer/6.mp4', poster: '/media/filmxplorer/6.poster.jpg' },
+      { type: 'image', src: '/media/filmxplorer/7.jpg' },
+      { type: 'image', src: '/media/filmxplorer/8.jpg' },
+      { type: 'video', src: '/media/filmxplorer/9.mp4', poster: '/media/filmxplorer/9.poster.jpg' },
+      { type: 'image', src: '/media/filmxplorer/10.jpg' },
+      { type: 'image', src: '/media/filmxplorer/11.jpg' },
+      { type: 'image', src: '/media/filmxplorer/12.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/Flutter_FilmXplorer_MovieDatabase',
     featured: false,
   },
@@ -76,6 +129,12 @@ export const projects: Project[] = [
     category: 'flutter',
     technologies: ['Flutter', 'Dart', 'Firebase', 'Real-time Database', 'Authentication'],
     image: '/projects/flutter-chat.jpg',
+    media: [
+      { type: 'image', src: '/media/flutter-chat/1.jpg' },
+      { type: 'image', src: '/media/flutter-chat/2.jpg' },
+      { type: 'image', src: '/media/flutter-chat/3.jpg' },
+      { type: 'image', src: '/media/flutter-chat/4.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/Flutter_chatting_application',
     featured: false,
   },
@@ -99,6 +158,11 @@ export const projects: Project[] = [
     category: 'swift',
     technologies: ['Swift', 'SwiftUI', 'ARKit', '3D Graphics', 'iOS Native'],
     image: '/projects/3d-draw.jpg',
+    media: [
+      { type: 'image', src: '/media/3d-draw/1.jpg' },
+      { type: 'image', src: '/media/3d-draw/2.jpg' },
+      { type: 'video', src: '/media/3d-draw/3.mp4', poster: '/media/3d-draw/3.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/3D_draw_app_swift',
     featured: true,
   },
@@ -110,6 +174,14 @@ export const projects: Project[] = [
     category: 'swift',
     technologies: ['Swift', 'SwiftUI', 'Firebase', 'Firestore', 'Authentication'],
     image: '/projects/ios-tasks.jpg',
+    media: [
+      { type: 'video', src: '/media/ios-tasks/1.mp4', poster: '/media/ios-tasks/1.poster.jpg' },
+      { type: 'video', src: '/media/ios-tasks/2.mp4', poster: '/media/ios-tasks/2.poster.jpg' },
+      { type: 'video', src: '/media/ios-tasks/3.mp4', poster: '/media/ios-tasks/3.poster.jpg' },
+      { type: 'video', src: '/media/ios-tasks/4.mp4', poster: '/media/ios-tasks/4.poster.jpg' },
+      { type: 'image', src: '/media/ios-tasks/5.jpg' },
+      { type: 'image', src: '/media/ios-tasks/6.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/iOS_Task_Manager_app',
     featured: false,
   },
@@ -123,6 +195,10 @@ export const projects: Project[] = [
     category: 'react-native',
     technologies: ['React Native', 'JavaScript', 'Crypto APIs', 'Real-time Data'],
     image: '/projects/crypto-tracker.jpg',
+    media: [
+      { type: 'video', src: '/media/crypto-tracker/1.mp4', poster: '/media/crypto-tracker/1.poster.jpg' },
+      { type: 'video', src: '/media/crypto-tracker/2.mp4', poster: '/media/crypto-tracker/2.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/crpto_price_tracking-react-native',
     featured: true,
   },
@@ -134,6 +210,9 @@ export const projects: Project[] = [
     category: 'react-native',
     technologies: ['React Native', 'JavaScript', 'React Hooks', 'Local Storage'],
     image: '/projects/react-todo.jpg',
+    media: [
+      { type: 'video', src: '/media/react-todo/1.mp4', poster: '/media/react-todo/1.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/React-Todo-App',
     featured: false,
   },
@@ -145,6 +224,9 @@ export const projects: Project[] = [
     category: 'react-native',
     technologies: ['React Native', 'JavaScript', 'Job APIs', 'Search Functionality'],
     image: '/projects/jobs-search.jpg',
+    media: [
+      { type: 'video', src: '/media/jobs-search/1.mp4', poster: '/media/jobs-search/1.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/react_native_jobs_search',
     featured: false,
   },
@@ -158,6 +240,14 @@ export const projects: Project[] = [
     category: 'blockchain',
     technologies: ['Flutter', 'Solidity', 'Web3', 'WalletConnect', 'Smart Contracts'],
     image: '/projects/blockchain-social.jpg',
+    media: [
+      { type: 'video', src: '/media/blockchain-social/1.mp4', poster: '/media/blockchain-social/1.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/2.mp4', poster: '/media/blockchain-social/2.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/3.mp4', poster: '/media/blockchain-social/3.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/4.mp4', poster: '/media/blockchain-social/4.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/5.mp4', poster: '/media/blockchain-social/5.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/6.mp4', poster: '/media/blockchain-social/6.poster.jpg' },
+    ],
     githubUrl: 'https://github.com/Saransh1650/blockchain_social_media',
     featured: true,
   },

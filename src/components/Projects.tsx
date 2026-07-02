@@ -1,12 +1,134 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { projects, categories, Project } from "@/data/projects";
+import { projects, categories, Project, MediaItem } from "@/data/projects";
 import posthog from "posthog-js";
+import Lightbox from "./Lightbox";
+
+// Media cover shown at the top of a project card. Video covers play on hover.
+function CardCover({ media, onOpen }: { media: MediaItem[]; onOpen: () => void }) {
+  const first = media[0];
+  const count = media.length;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label="View project media"
+      onMouseEnter={() => {
+        const v = videoRef.current;
+        if (v) {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        }
+      }}
+      onMouseLeave={() => {
+        videoRef.current?.pause();
+      }}
+      style={{
+        position: "relative",
+        display: "block",
+        width: "100%",
+        height: "212px",
+        padding: 0,
+        border: "none",
+        borderBottom: "1px solid var(--border)",
+        cursor: "pointer",
+        overflow: "hidden",
+        background:
+          "radial-gradient(120% 90% at 50% 0%, rgba(212,168,83,0.07), transparent 60%), var(--muted)",
+      }}
+    >
+      {first.type === "video" ? (
+        <video
+          ref={videoRef}
+          src={first.src}
+          poster={first.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={first.src}
+          alt=""
+          loading="lazy"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
+      )}
+
+      {first.type === "video" && (
+        <span
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "46px",
+            height: "46px",
+            borderRadius: "50%",
+            background: "rgba(0,0,0,0.5)",
+            backdropFilter: "blur(4px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            border: "1px solid rgba(255,255,255,0.18)",
+            pointerEvents: "none",
+          }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" style={{ marginLeft: "2px" }}>
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      )}
+
+      {count > 1 && (
+        <span
+          style={{
+            position: "absolute",
+            bottom: "10px",
+            right: "10px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            padding: "3px 8px",
+            borderRadius: "6px",
+            background: "rgba(0,0,0,0.6)",
+            backdropFilter: "blur(4px)",
+            color: "#fff",
+            fontSize: "0.7rem",
+            fontFamily: "'JetBrains Mono', monospace",
+            border: "1px solid rgba(255,255,255,0.14)",
+            pointerEvents: "none",
+          }}
+        >
+          <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          {count}
+        </span>
+      )}
+    </button>
+  );
+}
+
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState("flutter");
+  const [lightbox, setLightbox] = useState<{ project: Project; index: number } | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const openMedia = (project: Project, index: number) => {
+    setLightbox({ project, index });
+    posthog.capture("project_media_opened", { project: project.title, count: project.media?.length ?? 0 });
+  };
 
   const filteredProjects = projects.filter(
     (project) => project.category === activeCategory
@@ -94,6 +216,11 @@ const Projects = () => {
         >
           <span className="tag-accent" style={{ fontSize: "0.68rem" }}>Featured</span>
         </div>
+      )}
+
+      {/* Media cover */}
+      {project.media && project.media.length > 0 && (
+        <CardCover media={project.media} onOpen={() => openMedia(project, 0)} />
       )}
 
       {/* Card top stripe */}
@@ -423,6 +550,16 @@ const Projects = () => {
           </a>
         </div>
       </div>
+
+      {lightbox && (
+        <Lightbox
+          title={lightbox.project.title}
+          media={lightbox.project.media || []}
+          index={lightbox.index}
+          onIndex={(i) => setLightbox((l) => (l ? { ...l, index: i } : l))}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 };

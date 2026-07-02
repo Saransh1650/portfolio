@@ -74,7 +74,7 @@ const Hero = () => {
   const stats = [
     { value: "3+", label: "Years building" },
     { value: "20+", label: "Projects" },
-    { value: "4", label: "Apps on App Store/Play Store" },
+    { value: "4 Live", label: "Apps on App Store/Play Store" },
   ];
 
   return (
@@ -204,7 +204,8 @@ const Hero = () => {
           }}
         >
           I build scalable, production-ready software with a focus on clean
-          architecture and real-world impact. Currently working as an iOS Engineer at{" "}
+          architecture and real-world impact. Currently working as an iOS
+          Engineer at{" "}
           <span style={{ color: "var(--text-secondary)", fontWeight: 500 }}>
             MedQT
           </span>{" "}

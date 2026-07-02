@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import posthog from "posthog-js";
+import Lightbox from "./Lightbox";
+import { MediaItem } from "@/data/projects";
 
 const Experience = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<{ title: string; media: MediaItem[]; index: number } | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,6 +39,14 @@ const Experience = () => {
       type: "Remote",
       companyUrl: "https://amelaymedtech.com/",
       appUrl: "https://apps.apple.com/us/app/medqt/id6752861022",
+      media: [
+        { type: "image", src: "/media/experience/medqt/1.jpg" },
+        { type: "image", src: "/media/experience/medqt/2.jpg" },
+        { type: "image", src: "/media/experience/medqt/3.jpg" },
+        { type: "image", src: "/media/experience/medqt/4.jpg" },
+        { type: "image", src: "/media/experience/medqt/5.jpg" },
+        { type: "image", src: "/media/experience/medqt/6.jpg" },
+      ] as MediaItem[],
       bullets: [
         "Developed native iOS medical app for secure storage and management of personal and family health records with real-time alerts.",
         "Implemented Apple Wallet integration to generate digital health passes with essential user info for quick access.",
@@ -61,6 +72,14 @@ const Experience = () => {
       type: "Remote",
       mobileUrl: "https://digitaldomi.com/get-app",
       webUrl: "https://web.digitaldomi.com",
+      media: [
+        { type: "image", src: "/media/experience/domi/1.jpg" },
+        { type: "image", src: "/media/experience/domi/2.jpg" },
+        { type: "image", src: "/media/experience/domi/3.jpg" },
+        { type: "image", src: "/media/experience/domi/4.jpg" },
+        { type: "image", src: "/media/experience/domi/5.jpg" },
+        { type: "image", src: "/media/experience/domi/6.jpg" },
+      ] as MediaItem[],
       bullets: [
         "Built Flutter mobile apps with ML-powered image scanning, custom graphics via CustomPainter, push notifications, and deep linking.",
         "Delivered Flutter Web App with CI/CD pipelines using GitHub Actions and AWS S3, reusing state management across mobile and web.",
@@ -331,6 +350,62 @@ const Experience = () => {
                 ))}
               </div>
 
+              {/* Screenshot strip */}
+              {exp.media && exp.media.length > 0 && (
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    overflowX: "auto",
+                    paddingBottom: "6px",
+                    marginBottom: "22px",
+                  }}
+                >
+                  {exp.media.map((m, k) => (
+                    <button
+                      type="button"
+                      key={m.src}
+                      onClick={() => {
+                        setLightbox({ title: exp.company, media: exp.media!, index: k });
+                        posthog.capture("experience_media_opened", { company: exp.company, count: exp.media!.length });
+                      }}
+                      aria-label={`View ${exp.company} screenshot ${k + 1}`}
+                      style={{
+                        position: "relative",
+                        flexShrink: 0,
+                        width: "104px",
+                        height: "184px",
+                        borderRadius: "12px",
+                        overflow: "hidden",
+                        padding: 0,
+                        cursor: "pointer",
+                        background: "var(--muted)",
+                        border: "1px solid var(--border)",
+                        transition: "border-color 0.2s ease, transform 0.2s ease",
+                      }}
+                      onMouseEnter={(e) => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.borderColor = "var(--accent)";
+                        el.style.transform = "translateY(-2px)";
+                      }}
+                      onMouseLeave={(e) => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.borderColor = "var(--border)";
+                        el.style.transform = "translateY(0)";
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={m.type === "video" ? m.poster : m.src}
+                        alt=""
+                        loading="lazy"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Links */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 {exp.companyUrl && (
@@ -576,6 +651,16 @@ const Experience = () => {
           ))}
         </div>
       </div>
+
+      {lightbox && (
+        <Lightbox
+          title={lightbox.title}
+          media={lightbox.media}
+          index={lightbox.index}
+          onIndex={(i) => setLightbox((l) => (l ? { ...l, index: i } : l))}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 };
