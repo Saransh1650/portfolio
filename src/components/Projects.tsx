@@ -154,6 +154,7 @@ const Projects = () => {
       posthog.capture("project_media_opened", {
         project: project.title,
         count: project.media?.length ?? 0,
+        category: activeCategory,
       });
     }
   };
@@ -173,8 +174,22 @@ const Projects = () => {
           if (entry.isIntersecting) {
             entry.target.querySelectorAll(".proj-card").forEach((el, i) => {
               setTimeout(() => {
-                (el as HTMLElement).style.opacity = "1";
-                (el as HTMLElement).style.transform = "translateY(0)";
+                const node = el as HTMLElement;
+                node.style.opacity = "1";
+                node.style.transform = "translateY(0)";
+                // Fire a one-time impression per rendered card.
+                if (
+                  !node.dataset.viewed &&
+                  typeof window !== "undefined" &&
+                  posthog?.capture
+                ) {
+                  node.dataset.viewed = "1";
+                  posthog.capture("project_card_viewed", {
+                    project: node.dataset.project,
+                    category: node.dataset.category,
+                    has_media: node.dataset.hasMedia === "1",
+                  });
+                }
               }, i * 80);
             });
           }
@@ -265,6 +280,9 @@ const Projects = () => {
     return (
     <div
       className="proj-card"
+      data-project={project.title}
+      data-category={project.category}
+      data-has-media={hasMedia ? "1" : "0"}
       style={{
         backgroundColor: "var(--card)",
         border: "1px solid var(--border)",
@@ -438,6 +456,7 @@ const Projects = () => {
                     project: project.title,
                     link_type: "github",
                     href: project.githubUrl,
+                    category: activeCategory,
                   });
                 }
               }}
@@ -487,6 +506,7 @@ const Projects = () => {
                     project: project.title,
                     link_type: "live",
                     href: project.liveUrl,
+                    category: activeCategory,
                   });
                 }
               }}
