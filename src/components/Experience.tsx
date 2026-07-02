@@ -8,7 +8,11 @@ import { MediaItem } from "@/data/projects";
 
 const Experience = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [lightbox, setLightbox] = useState<{ title: string; media: MediaItem[]; index: number } | null>(null);
+  const [lightbox, setLightbox] = useState<{
+    title: string;
+    media: MediaItem[];
+    index: number;
+  } | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -65,7 +69,7 @@ const Experience = () => {
       accentColor: "#d4a853",
     },
     {
-      title: "Founding Flutter Engineer",
+      title: "Founding Mobile Engineer",
       company: "Domi Labs",
       logo: "/images/domi.png",
       period: "Oct 2024 – June 2026",
@@ -366,9 +370,16 @@ const Experience = () => {
                       type="button"
                       key={m.src}
                       onClick={() => {
-                        setLightbox({ title: exp.company, media: exp.media!, index: k });
+                        setLightbox({
+                          title: exp.company,
+                          media: exp.media!,
+                          index: k,
+                        });
                         if (typeof window !== "undefined" && posthog?.capture) {
-                          posthog.capture("experience_media_opened", { company: exp.company, count: exp.media!.length });
+                          posthog.capture("experience_media_opened", {
+                            company: exp.company,
+                            count: exp.media!.length,
+                          });
                         }
                       }}
                       aria-label={`View ${exp.company} screenshot ${k + 1}`}
@@ -383,7 +394,8 @@ const Experience = () => {
                         cursor: "pointer",
                         background: "var(--muted)",
                         border: "1px solid var(--border)",
-                        transition: "border-color 0.2s ease, transform 0.2s ease",
+                        transition:
+                          "border-color 0.2s ease, transform 0.2s ease",
                       }}
                       onMouseEnter={(e) => {
                         const el = e.currentTarget as HTMLButtonElement;
@@ -401,7 +413,11 @@ const Experience = () => {
                         src={m.type === "video" ? m.poster : m.src}
                         alt=""
                         loading="lazy"
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
                       />
                     </button>
                   ))}
@@ -417,7 +433,10 @@ const Experience = () => {
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (typeof window !== "undefined" && posthog?.capture) {
-                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "company_site" });
+                        posthog.capture("experience_link_clicked", {
+                          company: exp.company,
+                          link_type: "company_site",
+                        });
                       }
                     }}
                     style={{
@@ -469,7 +488,10 @@ const Experience = () => {
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (typeof window !== "undefined" && posthog?.capture) {
-                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "app_store" });
+                        posthog.capture("experience_link_clicked", {
+                          company: exp.company,
+                          link_type: "app_store",
+                        });
                       }
                     }}
                     style={{
@@ -521,7 +543,10 @@ const Experience = () => {
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (typeof window !== "undefined" && posthog?.capture) {
-                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "mobile_app" });
+                        posthog.capture("experience_link_clicked", {
+                          company: exp.company,
+                          link_type: "mobile_app",
+                        });
                       }
                     }}
                     style={{
@@ -573,7 +598,10 @@ const Experience = () => {
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (typeof window !== "undefined" && posthog?.capture) {
-                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "web_app" });
+                        posthog.capture("experience_link_clicked", {
+                          company: exp.company,
+                          link_type: "web_app",
+                        });
                       }
                     }}
                     style={{
@@ -625,7 +653,10 @@ const Experience = () => {
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (typeof window !== "undefined" && posthog?.capture) {
-                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "github_preview" });
+                        posthog.capture("experience_link_clicked", {
+                          company: exp.company,
+                          link_type: "github_preview",
+                        });
                       }
                     }}
                     style={{

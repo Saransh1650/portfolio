@@ -4,12 +4,16 @@ export interface MediaItem {
   poster?: string;
 }
 
+export type ProjectCategory = 'flutter' | 'react-native' | 'swift' | 'blockchain' | 'react' | 'python';
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   longDescription: string;
-  category: 'flutter' | 'react-native' | 'swift' | 'blockchain' | 'react' | 'python';
+  category: ProjectCategory;
+  // Extra categories this project also shows up under (beyond its primary one).
+  extraCategories?: ProjectCategory[];
   technologies: string[];
   image: string;
   media?: MediaItem[];
@@ -132,15 +136,24 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    id: '8',
-    title: 'IPFS with Flutter',
-    description: 'Learn to integrate IPFS (InterPlanetary File System) with Flutter for decentralized storage.',
-    longDescription: 'A comprehensive guide and implementation to integrate IPFS with Flutter for decentralized file storage solutions, demonstrating Web3 storage capabilities.',
-    category: 'flutter',
-    technologies: ['Flutter', 'Dart', 'IPFS', 'Web3', 'Decentralized Storage'],
-    image: '/projects/ipfs-flutter.jpg',
-    githubUrl: 'https://github.com/Saransh1650/IPFS-with-Flutter',
-    featured: false,
+    id: '14',
+    title: 'Blockchain Social Media',
+    description: 'Web3 Social media app made using Flutter and WalletConnect, with smart contracts using Solidity.',
+    longDescription: 'Web3 Social media app made using flutter and WalletConnect, with smart contract made using Solidity. Combines social networking with blockchain technology for decentralized social interactions.',
+    category: 'blockchain',
+    extraCategories: ['flutter'],
+    technologies: ['Flutter', 'Solidity', 'Web3', 'WalletConnect', 'Smart Contracts'],
+    image: '/projects/blockchain-social.jpg',
+    media: [
+      { type: 'video', src: '/media/blockchain-social/1.mp4', poster: '/media/blockchain-social/1.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/2.mp4', poster: '/media/blockchain-social/2.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/3.mp4', poster: '/media/blockchain-social/3.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/4.mp4', poster: '/media/blockchain-social/4.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/5.mp4', poster: '/media/blockchain-social/5.poster.jpg' },
+      { type: 'video', src: '/media/blockchain-social/6.mp4', poster: '/media/blockchain-social/6.poster.jpg' },
+    ],
+    githubUrl: 'https://github.com/Saransh1650/blockchain_social_media',
+    featured: true,
   },
 
   {
@@ -224,23 +237,15 @@ export const projects: Project[] = [
 
   // Blockchain/Web3 Projects
   {
-    id: '14',
-    title: 'Blockchain Social Media',
-    description: 'Web3 Social media app made using Flutter and WalletConnect, with smart contracts using Solidity.',
-    longDescription: 'Web3 Social media app made using flutter and WalletConnect, with smart contract made using Solidity. Combines social networking with blockchain technology for decentralized social interactions.',
-    category: 'blockchain',
-    technologies: ['Flutter', 'Solidity', 'Web3', 'WalletConnect', 'Smart Contracts'],
-    image: '/projects/blockchain-social.jpg',
-    media: [
-      { type: 'video', src: '/media/blockchain-social/1.mp4', poster: '/media/blockchain-social/1.poster.jpg' },
-      { type: 'video', src: '/media/blockchain-social/2.mp4', poster: '/media/blockchain-social/2.poster.jpg' },
-      { type: 'video', src: '/media/blockchain-social/3.mp4', poster: '/media/blockchain-social/3.poster.jpg' },
-      { type: 'video', src: '/media/blockchain-social/4.mp4', poster: '/media/blockchain-social/4.poster.jpg' },
-      { type: 'video', src: '/media/blockchain-social/5.mp4', poster: '/media/blockchain-social/5.poster.jpg' },
-      { type: 'video', src: '/media/blockchain-social/6.mp4', poster: '/media/blockchain-social/6.poster.jpg' },
-    ],
-    githubUrl: 'https://github.com/Saransh1650/blockchain_social_media',
-    featured: true,
+    id: '8',
+    title: 'IPFS with Flutter',
+    description: 'Learn to integrate IPFS (InterPlanetary File System) with Flutter for decentralized storage.',
+    longDescription: 'A comprehensive guide and implementation to integrate IPFS with Flutter for decentralized file storage solutions, demonstrating Web3 storage capabilities.',
+    category: 'flutter',
+    technologies: ['Flutter', 'Dart', 'IPFS', 'Web3', 'Decentralized Storage'],
+    image: '/projects/ipfs-flutter.jpg',
+    githubUrl: 'https://github.com/Saransh1650/IPFS-with-Flutter',
+    featured: false,
   },
   {
     id: '15',
@@ -288,10 +293,13 @@ export const projects: Project[] = [
   },
 ];
 
+const countIn = (id: ProjectCategory) =>
+  projects.filter(p => p.category === id || p.extraCategories?.includes(id)).length;
+
 export const categories = [
-  { id: 'flutter', label: 'Flutter', count: projects.filter(p => p.category === 'flutter').length },
-  { id: 'react-native', label: 'React Native', count: projects.filter(p => p.category === 'react-native').length },
-  { id: 'swift', label: 'Swift', count: projects.filter(p => p.category === 'swift').length },
-  { id: 'blockchain', label: 'Blockchain', count: projects.filter(p => p.category === 'blockchain').length },
-  { id: 'python', label: 'Python', count: projects.filter(p => p.category === 'python').length },
+  { id: 'swift', label: 'Swift', count: countIn('swift') },
+  { id: 'flutter', label: 'Flutter', count: countIn('flutter') },
+  { id: 'react-native', label: 'React Native', count: countIn('react-native') },
+  { id: 'blockchain', label: 'Blockchain', count: countIn('blockchain') },
+  { id: 'python', label: 'Python', count: countIn('python') },
 ];

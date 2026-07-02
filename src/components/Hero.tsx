@@ -209,7 +209,7 @@ const Hero = () => {
           <span style={{ color: "var(--text-secondary)", fontWeight: 500 }}>
             MedQT
           </span>{" "}
-          and Founding Flutter Engineer at{" "}
+          and Founding Mobile Engineer at{" "}
           <span style={{ color: "var(--text-secondary)", fontWeight: 500 }}>
             Domi Labs
           </span>
