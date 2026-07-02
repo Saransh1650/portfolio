@@ -121,7 +121,7 @@ Launched & live
             className="wip-inner"
           >
             {/* Left: content */}
-            <div>
+            <div style={{ minWidth: 0 }}>
               {/* Status badge */}
               <div
                 style={{
@@ -281,10 +281,17 @@ Launched & live
                 <div
                   style={{
                     display: "flex",
+                    flexWrap: "nowrap",
                     gap: "10px",
                     overflowX: "auto",
-                    paddingBottom: "6px",
+                    overflowY: "hidden",
+                    width: "100%",
+                    maxWidth: "100%",
+                    minWidth: 0,
+                    paddingBottom: "12px",
                     marginBottom: "22px",
+                    scrollBehavior: "smooth",
+                    WebkitOverflowScrolling: "touch",
                   }}
                 >
                   {media.map((m, k) => (
