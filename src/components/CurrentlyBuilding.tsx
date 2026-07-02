@@ -1,11 +1,27 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import posthog from "posthog-js";
+import Lightbox from "./Lightbox";
+import { MediaItem } from "@/data/projects";
 
 const CurrentlyBuilding = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<{ index: number } | null>(null);
+
+  const media: MediaItem[] = [
+    { type: "image", src: "/media/ziro-market/01-hero.png" },
+    { type: "image", src: "/media/ziro-market/02-heatmap.png" },
+    { type: "image", src: "/media/ziro-market/03-paper-trade.png" },
+    { type: "image", src: "/media/ziro-market/04-portfolio.png" },
+    { type: "image", src: "/media/ziro-market/05-watchlists.png" },
+    { type: "image", src: "/media/ziro-market/06-movers.png" },
+    { type: "image", src: "/media/ziro-market/07-commodities.png" },
+    { type: "image", src: "/media/ziro-market/08-mf-overlap.png" },
+    { type: "image", src: "/media/ziro-market/09-portfolio-nav.png" },
+    { type: "image", src: "/media/ziro-market/10-portfolio-split.png" },
+  ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -187,7 +203,11 @@ Launched & live
                 href="https://ziromarket.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => posthog.capture("ziro_market_website_clicked", { href: "https://ziromarket.com" })}
+                onClick={() => {
+                  if (typeof window !== "undefined" && posthog?.capture) {
+                    posthog.capture("ziro_market_website_clicked", { href: "https://ziromarket.com" });
+                  }
+                }}
                 style={{
                   fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: "0.8rem",
@@ -256,6 +276,64 @@ Launched & live
                 ))}
               </div>
 
+              {/* Screenshot strip */}
+              {media && media.length > 0 && (
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    overflowX: "auto",
+                    paddingBottom: "6px",
+                    marginBottom: "22px",
+                  }}
+                >
+                  {media.map((m, k) => (
+                    <button
+                      type="button"
+                      key={m.src}
+                      onClick={() => {
+                        setLightbox({ index: k });
+                        if (typeof window !== "undefined" && posthog?.capture) {
+                          posthog.capture("ziro_market_media_opened", { index: k, count: media.length });
+                        }
+                      }}
+                      aria-label={`View Ziro Market screenshot ${k + 1}`}
+                      style={{
+                        position: "relative",
+                        flexShrink: 0,
+                        width: "104px",
+                        height: "184px",
+                        borderRadius: "12px",
+                        overflow: "hidden",
+                        padding: 0,
+                        cursor: "pointer",
+                        background: "var(--muted)",
+                        border: "1px solid var(--border)",
+                        transition: "border-color 0.2s ease, transform 0.2s ease",
+                      }}
+                      onMouseEnter={(e) => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.borderColor = "var(--accent)";
+                        el.style.transform = "translateY(-2px)";
+                      }}
+                      onMouseLeave={(e) => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.borderColor = "var(--border)";
+                        el.style.transform = "translateY(0)";
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={m.src}
+                        alt=""
+                        loading="lazy"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Store links */}
               <div
                 style={{
@@ -279,7 +357,11 @@ Launched & live
                     href={store.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("ziro_market_store_link_clicked", { store: store.label, href: store.href })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("ziro_market_store_link_clicked", { store: store.label, href: store.href });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -440,6 +522,16 @@ Launched & live
           }
         }
       `}</style>
+
+      {lightbox && (
+        <Lightbox
+          title="Ziro Market"
+          media={media}
+          index={lightbox.index}
+          onIndex={(i) => setLightbox({ index: i })}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 };

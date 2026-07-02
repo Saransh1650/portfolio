@@ -367,7 +367,9 @@ const Experience = () => {
                       key={m.src}
                       onClick={() => {
                         setLightbox({ title: exp.company, media: exp.media!, index: k });
-                        posthog.capture("experience_media_opened", { company: exp.company, count: exp.media!.length });
+                        if (typeof window !== "undefined" && posthog?.capture) {
+                          posthog.capture("experience_media_opened", { company: exp.company, count: exp.media!.length });
+                        }
                       }}
                       aria-label={`View ${exp.company} screenshot ${k + 1}`}
                       style={{
@@ -413,7 +415,11 @@ const Experience = () => {
                     href={exp.companyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("experience_link_clicked", { company: exp.company, link_type: "company_site" })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "company_site" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -461,7 +467,11 @@ const Experience = () => {
                     href={exp.appUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("experience_link_clicked", { company: exp.company, link_type: "app_store" })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "app_store" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -509,7 +519,11 @@ const Experience = () => {
                     href={exp.mobileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("experience_link_clicked", { company: exp.company, link_type: "mobile_app" })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "mobile_app" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -557,7 +571,11 @@ const Experience = () => {
                     href={exp.webUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("experience_link_clicked", { company: exp.company, link_type: "web_app" })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "web_app" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -605,7 +623,11 @@ const Experience = () => {
                     href={exp.previewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => posthog.capture("experience_link_clicked", { company: exp.company, link_type: "github_preview" })}
+                    onClick={() => {
+                      if (typeof window !== "undefined" && posthog?.capture) {
+                        posthog.capture("experience_link_clicked", { company: exp.company, link_type: "github_preview" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",

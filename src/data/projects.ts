@@ -49,9 +49,6 @@ export const projects: Project[] = [
     technologies: ['Swift', 'SwiftUI', 'HealthKit', 'REST API', 'SwiftData'],
     image: '/projects/health-sync.jpg',
     media: [
-      { type: 'image', src: '/media/health-sync/1.jpg' },
-      { type: 'image', src: '/media/health-sync/2.jpg' },
-      { type: 'image', src: '/media/health-sync/3.jpg' },
       { type: 'video', src: '/media/health-sync/4.mp4', poster: '/media/health-sync/4.poster.jpg' },
       { type: 'video', src: '/media/health-sync/5.mp4', poster: '/media/health-sync/5.poster.jpg' },
       { type: 'video', src: '/media/health-sync/6.mp4', poster: '/media/health-sync/6.poster.jpg' },
@@ -69,12 +66,8 @@ export const projects: Project[] = [
     longDescription: 'This Flutter-based app empowers users to create, buy, and explore unique Non-Fungible Tokens (NFTs) on the blockchain. Whether you\'re an artist looking to mint your first NFT or a collector searching for the next masterpiece, this app has you covered. Features WalletConnect integration for seamless Web3 interactions.',
     category: 'flutter',
     technologies: ['Flutter', 'Dart', 'WalletConnect', 'Web3', 'Blockchain'],
-    image: '/media/nft-marketplace/1.jpg',
+    image: '/projects/nft-marketplace.jpg',
     media: [
-      { type: 'image', src: '/media/nft-marketplace/1.jpg' },
-      { type: 'image', src: '/media/nft-marketplace/2.jpg' },
-      { type: 'image', src: '/media/nft-marketplace/3.jpg' },
-      { type: 'image', src: '/media/nft-marketplace/4.jpg' },
       { type: 'video', src: '/media/nft-marketplace/5.mp4', poster: '/media/nft-marketplace/5.poster.jpg' },
       { type: 'video', src: '/media/nft-marketplace/6.mp4', poster: '/media/nft-marketplace/6.poster.jpg' },
       { type: 'video', src: '/media/nft-marketplace/7.mp4', poster: '/media/nft-marketplace/7.poster.jpg' },
@@ -159,8 +152,6 @@ export const projects: Project[] = [
     technologies: ['Swift', 'SwiftUI', 'ARKit', '3D Graphics', 'iOS Native'],
     image: '/projects/3d-draw.jpg',
     media: [
-      { type: 'image', src: '/media/3d-draw/1.jpg' },
-      { type: 'image', src: '/media/3d-draw/2.jpg' },
       { type: 'video', src: '/media/3d-draw/3.mp4', poster: '/media/3d-draw/3.poster.jpg' },
     ],
     githubUrl: 'https://github.com/Saransh1650/3D_draw_app_swift',

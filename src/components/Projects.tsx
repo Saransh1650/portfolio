@@ -30,7 +30,7 @@ function CardCover({ media, onOpen }: { media: MediaItem[]; onOpen: () => void }
         position: "relative",
         display: "block",
         width: "100%",
-        height: "212px",
+        height: "500px",
         padding: 0,
         border: "none",
         borderBottom: "1px solid var(--border)",
@@ -127,7 +127,9 @@ const Projects = () => {
 
   const openMedia = (project: Project, index: number) => {
     setLightbox({ project, index });
-    posthog.capture("project_media_opened", { project: project.title, count: project.media?.length ?? 0 });
+    if (typeof window !== "undefined" && posthog?.capture) {
+      posthog.capture("project_media_opened", { project: project.title, count: project.media?.length ?? 0 });
+    }
   };
 
   const filteredProjects = projects.filter(
@@ -153,6 +155,20 @@ const Projects = () => {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, [activeCategory]);
+
+  useEffect(() => {
+    if (lightbox === null) {
+      sectionRef.current?.querySelectorAll(".proj-card").forEach((el, i) => {
+        const opacity = (el as HTMLElement).style.opacity;
+        if (opacity === "0" || opacity === "") {
+          setTimeout(() => {
+            (el as HTMLElement).style.opacity = "1";
+            (el as HTMLElement).style.transform = "translateY(0)";
+          }, i * 60);
+        }
+      });
+    }
+  }, [lightbox]);
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -327,7 +343,11 @@ const Projects = () => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => posthog.capture("project_link_clicked", { project: project.title, link_type: "github", href: project.githubUrl })}
+              onClick={() => {
+                if (typeof window !== "undefined" && posthog?.capture) {
+                  posthog.capture("project_link_clicked", { project: project.title, link_type: "github", href: project.githubUrl });
+                }
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -353,7 +373,11 @@ const Projects = () => {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => posthog.capture("project_link_clicked", { project: project.title, link_type: "live", href: project.liveUrl })}
+              onClick={() => {
+                if (typeof window !== "undefined" && posthog?.capture) {
+                  posthog.capture("project_link_clicked", { project: project.title, link_type: "live", href: project.liveUrl });
+                }
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -425,7 +449,9 @@ const Projects = () => {
             <button
               key={category.id}
               onClick={() => {
-                posthog.capture("project_category_filtered", { category: category.id, category_label: category.label });
+                if (typeof window !== "undefined" && posthog?.capture) {
+                  posthog.capture("project_category_filtered", { category: category.id, category_label: category.label });
+                }
                 setActiveCategory(category.id);
                 // reset cards
                 setTimeout(() => {
