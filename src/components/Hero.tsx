@@ -59,7 +59,7 @@ const Hero = () => {
     },
     {
       name: "App Store",
-      href: "https://apps.apple.com/in/app/finora/id6753204750",
+      href: "https://apps.apple.com/us/developer/saransh-singhal/id1843048542",
       icon: (
         <Image
           src="/app_store_logo.svg"

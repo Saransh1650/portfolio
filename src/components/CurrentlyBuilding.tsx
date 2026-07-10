@@ -355,8 +355,8 @@ Launched & live
                     href: "https://play.google.com/store/apps/details?id=com.ziro.market",
                   },
                   {
-                    label: "App Store (TestFlight)",
-                    href: "https://testflight.apple.com/join/TDE2rMGJ",
+                    label: "App Store",
+                    href: "https://apps.apple.com/in/app/ziro-market-stock-trends/id6761326539",
                   },
                 ].map((store) => (
                   <a
